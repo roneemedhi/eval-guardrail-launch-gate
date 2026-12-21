@@ -1,0 +1,10 @@
+{
+ "status": "ok",
+ "app": "eval-guardrail-launch-gate",
+ "version": "1.1.0",
+ "schemaVersion": 1,
+ "checks": {
+  "staticAssets": "ok",
+  "backend": "none-by-design"
+ }
+}

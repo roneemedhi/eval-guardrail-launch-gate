@@ -1,0 +1,16 @@
+{
+ "name": "Eval and Guardrail Launch Gate",
+ "short_name": "Eval and Guardrail Launc",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#FFF0F3",
+ "theme_color": "#FFF0F3",
+ "icons": [
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
