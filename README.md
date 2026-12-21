@@ -34,3 +34,7 @@ https://productbyronee.me
 
 ## Licence
 MIT
+
+
+## Design, v1.2.0
+Unique runway archetype with a live interactive stage (Launch runway), distinct navigation, hero, dashboard composition, chart style and motion. Free, on-device, no payments.
