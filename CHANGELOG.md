@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.0, 2026-12-22
+- Major unique redesign: bespoke first-viewport silhouette and page architecture for this app (runway 09 · cleared for checks), anti-slop art direction, purposeful motion. Core workflow, calculations, export, 710-term Atlas, engineering hardening and footer preserved.
+
 ## 1.2.0, 2026-12-22
 - Unique runway UI/UX archetype: distinct layout, navigation, typography, chart and Atlas styling, plus a live interactive stage (launch runway) wired to the dashboard result. Core workflow, calculations, export, Atlas, engineering hardening and footer preserved.
 
