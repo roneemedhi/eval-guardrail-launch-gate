@@ -29,9 +29,6 @@ Alternatives: Eval platforms, LLM judges. Gap: One ship or no-ship verdict with 
 ## Success metrics and kill criteria
 Activation: dashboard interaction rate. Retention: repeat visits in 30 days. Willingness-to-pay signal: premium enquiries. Kill or pivot if no repeat use or enquiries after distribution.
 
-## Full Executive Portfolio
-https://productbyronee.me
-
 ## Licence
 MIT
 
