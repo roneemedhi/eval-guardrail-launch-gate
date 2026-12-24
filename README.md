@@ -2,8 +2,8 @@
 
 Decide if your AI feature is safe to ship.
 
-## Live Production App
-https://evalgate.productbyronee.me/
+🚀 **Live Interactive Demo:** [Launch App](https://evalgate.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Who it helps
 AI product teams. Launch decisions run on vibes, not evals or red-team results.
