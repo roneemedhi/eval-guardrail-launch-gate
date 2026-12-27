@@ -38,7 +38,7 @@ Architecture, threat model, SLOs, runbook and an honest concept-by-concept map l
 
 ## Design
 
-Bespoke design system: airport runway dark, gate signs, GO/NO-GO signal. Distinct first-viewport silhouette and page architecture, purposeful motion with reduced-motion support, dark and light themes, English, Hindi and Spanish.
+Release checklist gate lane with a Draft, Checks and Verdict stepper, fixed PASS and FAIL thresholds, and a rule that one failed gate blocks launch. Warm terracotta workspace, responsive phone, tablet and desktop layouts, dark and light themes, reduced-motion support, English, Hindi and Spanish.
 
 ## Contributing
 
