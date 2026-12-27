@@ -1,37 +1,49 @@
 # Eval and Guardrail Launch Gate
 
+Decide whether an AI feature is ready to launch using evals, guardrails and risk checks.
+
+**Live Interactive Demo:** [Launch App](https://evalgate.productbyronee.me)
+
+**Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
+
+![Eval and Guardrail Launch Gate preview](docs/preview.svg)
+
+## Overview
+
 Decide if your AI feature is safe to ship.
 
-🚀 **Live Interactive Demo:** [Launch App](https://evalgate.productbyronee.me)  
-🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
-
-## Who it helps
 AI product teams. Launch decisions run on vibes, not evals or red-team results.
 
-## What it does
+## Key Capabilities
+
 - Dashboard with live inputs, score, KPI cards, chart, detail table, recommendations, saved on-device state and report export.
 - Searchable AI Concept Atlas with 710 AI terms across 12 categories, plain-English definition, why it matters, example, risk and related terms.
-- Contextual concept chips, English/Hindi/Spanish UI switcher, dark/light mode, reduced-motion support, responsive mobile-first layout.
-- Free to use, no sign-up, no payments. Premium help is enquiry-only via the portfolio below.
+- Contextual concept chips, English, Hindi and Spanish UI switcher, dark and light mode, reduced-motion support, responsive mobile-first layout.
+- Free to use, no sign-up, no payments. Premium help is enquiry-only via the portfolio.
 
-## Run locally
+## Tech Stack
+
+- JavaScript, HTML and CSS, static site with no backend and no database.
+- State saves on the device only. No secrets are stored in this repository.
+
+## Quickstart
+
 Open `index.html` through any static server, for example `python3 -m http.server 8000`, then visit http://localhost:8000.
 
+Run the tests with `npm test`.
+
 ## Engineering
-Architecture, threat model, SLOs, runbook and an honest concept-by-concept map (implemented vs platform vs not applicable) live in [ENGINEERING.md](ENGINEERING.md). Static site, no backend, no database, no secrets.
 
-## Test
-`npm test`
+Architecture, threat model, SLOs, runbook and an honest concept-by-concept map live in [ENGINEERING.md](ENGINEERING.md).
 
-## Competitors and gap
-Alternatives: Eval platforms, LLM judges. Gap: One ship or no-ship verdict with thresholds.
+## Design
 
-## Success metrics and kill criteria
-Activation: dashboard interaction rate. Retention: repeat visits in 30 days. Willingness-to-pay signal: premium enquiries. Kill or pivot if no repeat use or enquiries after distribution.
+Bespoke design system: airport runway dark, gate signs, GO/NO-GO signal. Distinct first-viewport silhouette and page architecture, purposeful motion with reduced-motion support, dark and light themes, English, Hindi and Spanish.
+
+## Contributing
+
+Issues and pull requests are welcome. Please keep changes focused and describe how you tested them.
 
 ## Licence
+
 MIT
-
-
-## Design, v2.0.0
-Bespoke design system: airport runway dark, gate signs, GO/NO-GO signal. Anti-slop art direction, distinct first-viewport silhouette and page architecture, purposeful motion with reduced-motion support, dark/light, English/Hindi/Spanish.
