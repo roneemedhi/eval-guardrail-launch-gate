@@ -1,49 +1,52 @@
 # Eval and Guardrail Launch Gate
 
-Decide whether an AI feature is ready to launch using evals, guardrails and risk checks.
+> Ship, or do not ship. Decide from evals, not from vibes.
 
-**Live Interactive Demo:** [Launch App](https://evalgate.productbyronee.me)
+Launch decisions for AI features often run on a good demo and a confident room. This gate asks for the eval, guardrail and risk evidence first, then gives one clear verdict with the thresholds behind it.
 
-**Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
+🚀 **Live Interactive Demo:** [Launch App](https://evalgate.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
-![Eval and Guardrail Launch Gate preview](docs/preview.svg)
+![Eval and Guardrail Launch Gate showing Decide if your AI feature is safe to ship, with accuracy, groundedness, safety and red-team gate scores](docs/preview-desktop.jpg)
 
-## Overview
+## Who it is for
 
-Decide if your AI feature is safe to ship.
+AI product teams preparing a launch review, and the engineering, safety and business owners who have to sign it.
 
-AI product teams. Launch decisions run on vibes, not evals or red-team results.
+## What it does
 
-## Key Capabilities
+- Draft, Checks, Verdict stepper, so the review has an order and an end.
+- Gate lane with fixed PASS and FAIL thresholds for accuracy, groundedness, safety and red team.
+- One failed gate blocks launch, the rule is stated before the scores, not negotiated after.
+- Live inputs, score, recommendations and report export, saved on your device.
+- AI Concept Atlas, 710 terms, covering evals, guardrails and canary release.
 
-- Dashboard with live inputs, score, KPI cards, chart, detail table, recommendations, saved on-device state and report export.
-- Searchable AI Concept Atlas with 710 AI terms across 12 categories, plain-English definition, why it matters, example, risk and related terms.
-- Contextual concept chips, English, Hindi and Spanish UI switcher, dark and light mode, reduced-motion support, responsive mobile-first layout.
-- Free to use, no sign-up, no payments. Premium help is enquiry-only via the portfolio.
+## What to try first
 
-## Tech Stack
+1. Enter your eval results, guardrail coverage and known risks.
+2. Check which threshold fails first, not just the headline score.
+3. Export the verdict for the launch review, with the failing gate named.
 
-- JavaScript, HTML and CSS, static site with no backend and no database.
-- State saves on the device only. No secrets are stored in this repository.
+## Status
 
-## Quickstart
+Free to use, no sign-up, no payments. Premium help is enquiry only via [productbyronee.me](https://productbyronee.me).
 
-Open `index.html` through any static server, for example `python3 -m http.server 8000`, then visit http://localhost:8000.
+## Run locally
 
-Run the tests with `npm test`.
+```bash
+python3 -m http.server 8000
+# visit http://localhost:8000
+npm test
+```
 
-## Engineering
+## Tech stack
 
-Architecture, threat model, SLOs, runbook and an honest concept-by-concept map live in [ENGINEERING.md](ENGINEERING.md).
-
-## Design
-
-Release checklist gate lane with a Draft, Checks and Verdict stepper, fixed PASS and FAIL thresholds, and a rule that one failed gate blocks launch. Warm terracotta workspace, responsive phone, tablet and desktop layouts, dark and light themes, reduced-motion support, English, Hindi and Spanish.
+JavaScript, HTML and CSS, static site with no backend and no database. State saves on your device only. Searchable AI Concept Atlas, 710 terms across 12 categories, verified in source. English, Hindi and Spanish, dark and light, reduced-motion support.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please keep changes focused and describe how you tested them.
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, keep changes focused, and describe how you tested them. Never commit secrets, API keys or personal information.
 
 ## Licence
 
-MIT
+MIT, see [LICENSE](LICENSE).
