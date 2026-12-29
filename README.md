@@ -9,6 +9,8 @@ Launch decisions for AI features often run on a good demo and a confident room. 
 
 ![Eval and Guardrail Launch Gate showing Decide if your AI feature is safe to ship, with accuracy, groundedness, safety and red-team gate scores](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Who it is for
 
 AI product teams preparing a launch review, and the engineering, safety and business owners who have to sign it.
