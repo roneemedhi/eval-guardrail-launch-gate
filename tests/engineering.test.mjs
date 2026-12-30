@@ -34,11 +34,11 @@ test("health, robots, sitemap, manifest, security.txt are valid", () => {
 
 test("index has accessibility and resilience hooks, no inline scripts", () => {
   const html = read("index.html");
-  for (const s of ['lang="en"', "skip-link", 'aria-live="polite"', 'id="app-error"', 'id="offline-banner"',
-                   "<noscript>", 'rel="manifest"', "https://auth.productbyronee.me/admin-check.js"])
+  for (const s of ['lang="en"', 'class="skip-link" href="#main"', 'id="main"', 'aria-live="polite"',
+                   'id="offline"', 'role="status"', 'rel="manifest"', "https://auth.productbyronee.me/admin-check.js"])
     assert.ok(html.includes(s), "missing " + s);
   assert.ok(!/<script(?![^>]*src=)/.test(html), "inline script would break CSP");
-  const css = read("src/styles.css");
+  const css = read("src/redesign.css");
   assert.ok(css.includes(":focus-visible") && css.includes("prefers-reduced-motion"));
 });
 
