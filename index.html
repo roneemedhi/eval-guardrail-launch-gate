@@ -1,27 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eval and Guardrail Launch Gate, Decide if your AI feature is safe to ship</title><meta name="description" content="Pass thresholds, red-team cases and a release verdict, with a searchable AI Concept Atlas of 710 terms.">
-<meta property="og:title" content="Eval and Guardrail Launch Gate, Decide if your AI feature is safe to ship"><meta property="og:description" content="Pass thresholds, red-team cases and a release verdict, with a searchable AI Concept Atlas of 710 terms."><meta property="og:type" content="website"><meta property="og:url" content="https://evalgate.productbyronee.me/"><meta property="og:image" content="https://evalgate.productbyronee.me/og.svg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="src/redesign.css">
-<script src="https://auth.productbyronee.me/admin-check.js" defer></script></head><body><a class="skip-link" href="#main">Skip to main content</a><div id="offline" class="offline" hidden>You are offline. This workspace keeps working with your on-device data.</div>
-<header><div class="wrap nav"><div class="brand"><b>AI</b>Eval and Guardrail Launch Gate</div>
-<nav aria-label="Main"><a href="#dashboard">Workspace</a><a href="#atlas">AI Concept Atlas</a><a href="#about">About</a></nav>
-<div><span class="chip" id="admin-badge" hidden>Admin</span><button class="btn" id="theme" type="button">Dark / light</button></div></div></header>
-<main class="wrap" id="main" tabindex="-1"><section><p class="eyebrow">Free workspace · No sign-up · On-device</p>
-<h1>Decide if your AI feature is safe to ship</h1><p class="lede">Launch decisions run on vibes, not evals or red-team results. Here every gate has a rule, and a failed gate blocks the launch.</p>
-<div class="stepper"><div class="step on"><b>1 · Draft</b><br>Enter your eval results</div><div class="step"><b>2 · Checks</b><br>Four gates, fixed thresholds</div><div class="step"><b>3 · Verdict</b><br>Ship canary first, or do not ship</div></div>
-<p style="margin-top:16px" id="chips"></p></section>
-<section id="dashboard"><div class="card"><h2>Gate lane</h2><div class="gates" id="stage"></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eval and Guardrail Launch Gate, Decide if your AI feature is safe to ship</title>
+<meta name="description" content="Pass thresholds, red-team cases and a release verdict, with a searchable AI Concept Atlas of 710 terms.">
+<meta property="og:title" content="Eval and Guardrail Launch Gate, Decide if your AI feature is safe to ship">
+<meta property="og:description" content="Pass thresholds, red-team cases and a release verdict, with a searchable AI Concept Atlas of 710 terms.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://evalgate.productbyronee.me/">
+<meta property="og:image" content="https://evalgate.productbyronee.me/og.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<script src="src/theme.js"></script>
+<link rel="stylesheet" href="src/redesign.css">
+<script src="https://auth.productbyronee.me/admin-check.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="offline" class="offline" hidden>You are offline. This workspace keeps working with your on-device data.</div>
+<header><div class="wrap nav">
+<div class="brand"><b>AI</b>Eval and Guardrail Launch Gate</div>
+<nav aria-label="Main"><a href="#dashboard">Workspace</a><a href="#walkthrough">Gate walkthrough</a><a href="#atlas">AI Concept Atlas</a><a href="#about">About</a></nav>
+<div class="nav-tools"><span class="chip" id="admin-badge" hidden>Admin</span><button class="btn" id="theme" type="button" aria-pressed="false">Dark theme</button></div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<section>
+<p class="eyebrow">Free workspace · No sign-up · On-device</p>
+<h1>Decide if your AI feature is safe to ship</h1>
+<p class="lede">Launch decisions run on vibes, not evals or red-team results. Here every gate has a rule, and a failed gate blocks the launch.</p>
+<p class="demo-note">Demo workspace with fictional sample data. Replace the numbers with your own eval results, nothing leaves this device.</p>
+<div class="stepper">
+<div class="step on"><b>1 · Draft</b><br>Enter your eval results</div>
+<div class="step"><b>2 · Checks</b><br>Four gates, fixed thresholds</div>
+<div class="step"><b>3 · Verdict</b><br>Ship canary first, or do not ship</div>
+</div>
+<p class="chips-row" id="chips"></p>
+</section>
+
+<section id="dashboard">
+<div class="card"><h2>Gate lane</h2><div class="gates" id="stage"></div>
 <p class="muted">Rule: all four gates must pass. One failure holds the release, however good the average looks.</p></div>
-<div class="grid2" style="margin-top:22px"><div class="card"><h2>Your inputs</h2><div id="fields"></div><div class="actions"><button class="btn" id="sample" type="button">Load sample</button><button class="btn" id="reset" type="button">Reset</button></div>
+
+<div class="grid2 stack">
+<div class="card"><h2>Your inputs</h2><div id="fields"></div>
+<p id="clamp-note" class="clamp-note" role="status" aria-live="polite"></p>
+<div class="actions"><button class="btn" id="sample" type="button">Load sample</button><button class="btn" id="reset" type="button">Reset</button></div>
 <p class="muted">State saves on this device only. No data leaves your browser.</p></div>
-<div class="card"><p class="eyebrow">Verdict</p><div class="score" id="score">–</div><p><b id="verdict">Loading</b></p><div class="kpis" id="kpis"></div><h3>Score breakdown</h3><div id="chart"></div><h3>Recommendations</h3><ul id="recs"></ul>
+<div class="card"><p class="eyebrow">Verdict</p><div class="score" id="score">–</div><p><b id="verdict">Loading</b></p>
+<div class="kpis" id="kpis"></div><h3>Score breakdown</h3><div id="chart"></div><h3>Recommendations</h3><ul id="recs"></ul>
 <div class="actions"><button class="btn primary" id="export" type="button">Export report</button><button class="btn" id="copy" type="button">Copy summary</button><a class="btn" href="https://productbyronee.me" rel="noopener">Premium help, enquiry only</a></div>
-<p id="status" class="muted" role="status" aria-live="polite"></p></div></div>
-<div class="card" style="margin-top:22px"><h2>Detail</h2><div style="overflow-x:auto"><table><thead><tr><th>Item</th><th>Value</th><th>Status</th><th>Next step</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
-<section id="about" class="grid2"><div class="card"><h2>Who it helps</h2><p>AI product teams who need one ship or no-ship verdict with thresholds, not another dashboard of averages.</p></div>
-<div class="card"><h2>Honest limits</h2><p>Free planning tool, not professional advice. Verify with real evals and red-team runs. No payments in this app, premium help is enquiry-only.</p></div></section>
-<section id="atlas" class="card"><p class="eyebrow">AI Concept Atlas</p><h2>Search 710 AI terms</h2>
+<p id="status" class="muted" role="status" aria-live="polite"></p></div>
+</div>
+
+<div class="card stack"><h2>Detail</h2><div class="table-wrap"><table><thead><tr><th>Item</th><th>Value</th><th>Status</th><th>Next step</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</section>
+
+<section id="walkthrough" class="card walkthrough" aria-label="Gate walkthrough">
+<p class="eyebrow">3D walkthrough</p>
+<h2>Walk the four gates</h2>
+<p class="muted">Each station shows the real pass or fail state from your inputs above. Use Previous and Next, tap a station, start the guided tour, or read the same stations as a flat list. Reduced-motion and low-power devices start flat.</p>
+<div class="orbit-stage"><div class="orbit-ring" id="orbit-ring"></div></div>
+<div class="walk-controls">
+<button class="btn" id="walk-prev" type="button">Previous station</button>
+<button class="btn" id="walk-next" type="button">Next station</button>
+<button class="btn" id="walk-tour" type="button" aria-pressed="false">Guided tour</button>
+<button class="btn" id="walk-zoom-out" type="button">Zoom out</button>
+<button class="btn" id="walk-zoom-in" type="button">Zoom in</button>
+<button class="btn" id="walk-reset" type="button">Reset view</button>
+<button class="btn" id="walk-flat" type="button" aria-pressed="false">Show flat list</button>
+</div>
+<p id="walk-status" class="muted" role="status" aria-live="polite"></p>
+<div class="station-detail" id="station-detail"></div>
+<h3>Stations as a list</h3>
+<ol class="station-list" id="station-list"></ol>
+</section>
+
+<section class="card" aria-label="Input limits">
+<p class="eyebrow">Honest limits, live</p>
+<h2>Try the number limits</h2>
+<p class="muted">Every numeric input in this app is kept between 0 and 1,000,000, then inside its own field range. Negative, empty and over-cap entries are corrected and explained, never shown as NaN or Infinity. Try it:</p>
+<div class="edge-tools">
+<input id="edge-input" type="text" inputmode="decimal" value="2000000" aria-label="Try a number">
+<button class="btn" type="button" data-edge="-50">Try -50</button>
+<button class="btn" type="button" data-edge="0">Try 0</button>
+<button class="btn" type="button" data-edge="2000000">Try 2,000,000</button>
+</div>
+<p id="edge-result" class="clamp-note" role="status" aria-live="polite"></p>
+</section>
+
+<section id="about" class="grid2">
+<div class="card"><h2>Who it helps</h2><p>AI product teams who need one ship or no-ship verdict with thresholds, not another dashboard of averages.</p></div>
+<div class="card"><h2>Honest limits</h2><p>Free planning tool, not professional advice. Verify with real evals and red-team runs. No payments in this app, premium help is enquiry-only.</p></div>
+</section>
+
+<section id="atlas" class="card">
+<p class="eyebrow">AI Concept Atlas</p><h2>Search 710 AI terms</h2>
 <p class="muted">Plain-English terms from the existing Atlas, searchable here. Empty search shows everything.</p>
-<div class="atlas-tools"><input type="search" id="atlas-search" placeholder="Search AI terms" aria-label="Search AI terms"><select id="atlas-cat" aria-label="Category filter"></select><button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button></div>
-<p id="atlas-count" class="muted" role="status"></p><div class="termgrid" id="terms"></div></section></main><footer><div class="wrap">© Ronee Medhi · <a href="https://productbyronee.me/">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/">LinkedIn</a></div></footer>
-<script type="module" src="src/redesign.js"></script></body></html>
+<div class="atlas-tools">
+<input type="search" id="atlas-search" placeholder="Search AI terms" aria-label="Search AI terms">
+<select id="atlas-cat" aria-label="Category filter"></select>
+<button class="btn" id="prev" type="button">Previous</button>
+<button class="btn" id="next" type="button">Next</button>
+</div>
+<p id="atlas-count" class="muted" role="status"></p>
+<div class="termgrid" id="terms"></div>
+</section>
+</main>
+<footer><div class="wrap">© Ronee Medhi · <a href="https://productbyronee.me/">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/">LinkedIn</a></div></footer>
+<script type="module" src="src/redesign.js"></script>
+</body>
+</html>
