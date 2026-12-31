@@ -89,35 +89,3 @@ export function compute(raw) {
     gates, rows, recs, values: v
   };
 }
-
-// Walkthrough stations carry the real, current pass or fail state of each
-// gate, plus a final verdict station. Nothing here is decorative data.
-export function stations(raw) {
-  const r = compute(raw);
-  const list = GATES.map((g, i) => {
-    const value = r.gates[i][1], threshold = g[2], pass = value >= threshold;
-    return {
-      id: g[1], name: g[0], status: pass ? "PASS" : "FAIL",
-      metric: fmt(value) + "% of " + threshold + "% needed",
-      detail: g[3] + (pass
-        ? " This gate passes with " + fmt(value - threshold) + " points to spare."
-        : " This gate is " + fmt(threshold - value) + " points short, so the launch stays blocked.")
-    };
-  });
-  list.push({
-    id: "verdict", name: "Verdict", status: r.verdict.startsWith("SHIP") ? "PASS" : "FAIL",
-    metric: "Score " + r.score + "/100, " + r.kpis[0][1] + " gates passed",
-    detail: r.verdict + ". All four gates must pass, one failure holds the release however good the average looks."
-  });
-  return list;
-}
-
-// Pure orbit geometry, shared by the 3D ring and its tests.
-export function orbitTransform(index, active, total, zoom = 1) {
-  const step = total > 0 ? 360 / total : 0;
-  const angle = (index - active) * step;
-  const z = clamp(zoom, 0.7, 1.3);
-  // Counter-rotation keeps each station facing the viewer, so every
-  // hotspot stays a full-size, readable target while it orbits.
-  return "rotateY(" + fmt(angle) + "deg) translateZ(calc(var(--orbit-radius) * " + fmt(z) + ")) rotateY(" + fmt(-angle) + "deg)";
-}

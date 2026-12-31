@@ -30,7 +30,7 @@ test("headers keep script-src self plus auth only, no unsafe-inline", () => {
 });
 
 test("shipped scripts contain no eval or inline-handler wiring", () => {
-  for (const p of ["src/redesign.js", "src/walkthrough.js", "src/theme.js", "src/logic.js"]) {
+  for (const p of ["src/redesign.js", "src/theme.js", "src/logic.js"]) {
     const js = read(p);
     assert.ok(!/\beval\s*\(/.test(js), p + " must not use eval");
     assert.ok(!/\.onclick\s*=/.test(js), p + " uses addEventListener");
@@ -43,4 +43,16 @@ test("footer preserved exactly and demo data labelled fictional", () => {
   assert.ok(html.includes(">productbyronee.me</a> · "));
   assert.ok(html.includes(">LinkedIn</a>"));
   assert.ok(/fictional sample data/i.test(html), "sample data labelled fictional");
+});
+
+test("no walkthrough section: previous structure, no 3D orbit or zoom", () => {
+  const html = read("index.html");
+  for (const gone of ["walkthrough", "station-grid", "orbit-ring", "walk-zoom", "walk-tour", "walk-prev", "walk-next"]) {
+    assert.ok(!html.toLowerCase().includes(gone), gone + " removed from page");
+  }
+  assert.ok(html.includes('href="#dashboard"') && html.includes('href="#atlas"') && html.includes('href="#about"'), "previous nav restored");
+  const css = read("src/redesign.css");
+  assert.ok(!/perspective|preserve-3d|rotateY|orbit/.test(css), "no 3D transform CSS");
+  const js = read("src/redesign.js");
+  assert.ok(!/walkthrough|orbitTransform/.test(js), "no walkthrough wiring");
 });

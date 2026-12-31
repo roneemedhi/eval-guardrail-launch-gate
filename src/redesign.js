@@ -1,5 +1,4 @@
-import { CONFIG, compute, stations, clampNumber, clamp, fmt, MAX_INPUT } from "./logic.js";
-import { createWalkthrough } from "./walkthrough.js";
+import { CONFIG, compute, clampNumber, clamp, fmt, MAX_INPUT } from "./logic.js";
 
 const CFG = { "mode": "gates", "name": "Eval and Guardrail Launch Gate" };
 const $ = s => document.querySelector(s);
@@ -15,7 +14,6 @@ function esc(s) {
 }
 function chipClass(s) { return /PASS|ready|Control|Controlled/.test(s) ? "pass" : /FAIL|Blocker|High|DO NOT|No /.test(s) ? "fail" : "warn"; }
 
-let walk = null;
 function render() {
   const r = compute(state);
   state = r.values;
@@ -39,7 +37,6 @@ function render() {
       : `<div class="table-wrap"><table class="register"><thead><tr><th>Register entry</th><th>Exposure</th><th>Class</th><th>Control rule</th></tr></thead><tbody>${r.rows.map(row => `<tr><td>${esc(row[0])}</td><td class="heat">${esc(row[1])}</td><td><span class="chip ${chipClass(row[2])}">${esc(row[2])}</span></td><td>${esc(row[3])}</td></tr>`).join("")}</tbody></table></div>`;
   }
   try { localStorage.setItem(CFG.name, JSON.stringify(state)); } catch (e) { /* private mode */ }
-  if (walk) walk.refresh();
   return r;
 }
 
@@ -70,7 +67,6 @@ function summary() {
 }
 
 buildFields();
-walk = createWalkthrough($("#walkthrough"), () => stations(state));
 render();
 
 $("#sample").addEventListener("click", () => {

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { CONFIG, compute, stations, clampNumber, sanitizeInputs, orbitTransform, MAX_INPUT } from "../src/logic.js";
+import { CONFIG, compute, clampNumber, sanitizeInputs, MAX_INPUT } from "../src/logic.js";
 
 test("clampNumber handles negative, zero, over-cap, empty and non-numbers", () => {
   assert.equal(clampNumber(-50).value, 0);
@@ -32,18 +32,4 @@ test("all-zero gates are an honest no-results state, not a pass", () => {
   assert.ok(r.rows.every(row => row[2] === "FAIL"));
 });
 
-test("stations carry real pass and fail state from the inputs", () => {
-  const failing = stations(CONFIG.defaults);
-  assert.equal(failing.length, 5);
-  assert.equal(failing.find(s => s.id === "safety").status, "FAIL");
-  assert.match(failing.find(s => s.id === "safety").detail, /5 points short/);
-  const passing = stations({ accuracy: 100, grounded: 100, safety: 100, redteam: 100, latency: 1, cost: 0.1 });
-  assert.ok(passing.every(s => s.status === "PASS"));
-  assert.match(passing.at(-1).detail, /SHIP, canary first/);
-});
 
-test("orbit geometry is finite and zoom is bounded", () => {
-  assert.match(orbitTransform(1, 0, 5, 1), /rotateY\(72deg\)/);
-  assert.match(orbitTransform(0, 0, 5, 99), /\* 1\.3\)/);
-  assert.ok(!/NaN|Infinity/.test(orbitTransform(0, 0, 0, NaN)));
-});

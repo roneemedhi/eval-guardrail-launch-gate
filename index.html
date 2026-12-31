@@ -21,7 +21,7 @@
 <div id="offline" class="offline" hidden>You are offline. This workspace keeps working with your on-device data.</div>
 <header><div class="wrap nav">
 <div class="brand"><b>AI</b>Eval and Guardrail Launch Gate</div>
-<nav aria-label="Main"><a href="#dashboard">Workspace</a><a href="#walkthrough">Gate walkthrough</a><a href="#atlas">AI Concept Atlas</a><a href="#about">About</a></nav>
+<nav aria-label="Main"><a href="#dashboard">Workspace</a><a href="#atlas">AI Concept Atlas</a><a href="#about">About</a></nav>
 <div class="nav-tools"><span class="chip" id="admin-badge" hidden>Admin</span><button class="btn" id="theme" type="button" aria-pressed="false">Dark theme</button></div>
 </div></header>
 <main class="wrap" id="main" tabindex="-1">
@@ -56,25 +56,6 @@
 <div class="card stack"><h2>Detail</h2><div class="table-wrap"><table><thead><tr><th>Item</th><th>Value</th><th>Status</th><th>Next step</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 </section>
 
-<section id="walkthrough" class="card walkthrough" aria-label="Gate walkthrough">
-<p class="eyebrow">3D walkthrough</p>
-<h2>Walk the four gates</h2>
-<p class="muted">Each station shows the real pass or fail state from your inputs above. Use Previous and Next, tap a station, start the guided tour, or read the same stations as a flat list. Reduced-motion and low-power devices start flat.</p>
-<div class="orbit-stage"><div class="orbit-ring" id="orbit-ring"></div></div>
-<div class="walk-controls">
-<button class="btn" id="walk-prev" type="button">Previous station</button>
-<button class="btn" id="walk-next" type="button">Next station</button>
-<button class="btn" id="walk-tour" type="button" aria-pressed="false">Guided tour</button>
-<button class="btn" id="walk-zoom-out" type="button">Zoom out</button>
-<button class="btn" id="walk-zoom-in" type="button">Zoom in</button>
-<button class="btn" id="walk-reset" type="button">Reset view</button>
-<button class="btn" id="walk-flat" type="button" aria-pressed="false">Show flat list</button>
-</div>
-<p id="walk-status" class="muted" role="status" aria-live="polite"></p>
-<div class="station-detail" id="station-detail"></div>
-<h3>Stations as a list</h3>
-<ol class="station-list" id="station-list"></ol>
-</section>
 
 <section class="card" aria-label="Input limits">
 <p class="eyebrow">Honest limits, live</p>
