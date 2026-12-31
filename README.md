@@ -29,6 +29,14 @@ AI product teams preparing a launch review, and the engineering, safety and busi
 2. Check which threshold fails first, not just the headline score.
 3. Export the verdict for the launch review, with the failing gate named.
 
+## Batch 3 flagship revamp (prepared, not yet deployed)
+
+- Previous structure restored (31 Dec 2026): the 3D walkthrough was removed entirely, with no flat substitute, because a gate checklist and a risk grid do not need 3D exploration. Alignment, theme, clamped-input and CSP fixes are retained.
+- Light and dark themes from semantic tokens, applied before first paint by an external `src/theme.js` (stored choice first, then system preference), so there is no flash of the wrong theme.
+- Alignment pass: centred max-width layout, equal-height cards, 48px controls, no horizontal overflow from phone to wide desktop.
+- Honest number limits: every numeric input is kept between 0 and 1,000,000, then inside its field range, with a plain-English explanation when an entry is corrected. Zero, negative and over-cap examples are illustrated live in the app. Sample data is fictional and labelled as such.
+- CSP-safe throughout: external scripts only, no inline scripts, handlers or style attributes.
+
 ## Status
 
 Free to use, no sign-up, no payments. Premium help is enquiry only via [productbyronee.me](https://productbyronee.me).
